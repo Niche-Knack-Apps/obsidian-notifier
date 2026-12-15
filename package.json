@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-notifier",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Notifier for Obsidian: approve comments on your Markdown site and read the conversation under each post.",
 	"main": "main.js",
 	"type": "module",

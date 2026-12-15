@@ -2,6 +2,10 @@
 
 All notable changes to Notifier. Format: [Keep a Changelog](https://keepachangelog.com/), versions per SemVer.
 
+## [0.1.2] - 2026-12-15
+
+- A Support link to [Liberapay](https://liberapay.com/nicheknack) in the plugin list.
+
 ## [0.1.1] - 2026-12-15
 
 - The conversation box under a note is headed "Comments: not part of your post", since it also shows your own answers.
