@@ -146,7 +146,7 @@ export default class NotifierPlugin extends Plugin {
 				new ReactionModal(this.app, (address, emoji) => void this.writeComment(address, emoji)).open(),
 		});
 		this.addCommand({
-			id: 'add-notifier',
+			id: 'take-comments',
 			name: 'Take comments on this note',
 			checkCallback: (checking) => {
 				const file = this.activeMarkdownFile();

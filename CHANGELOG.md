@@ -2,6 +2,13 @@
 
 All notable changes to Notifier. Format: [Keep a Changelog](https://keepachangelog.com/), versions per SemVer.
 
+## [0.1.3] - 2026-12-15
+
+- Needs Obsidian 1.7.2 or later, the first version with everything the plugin uses.
+- The "Take comments on this note" command's ID is now `take-comments`. A hotkey you set for it needs setting again.
+- Release files carry GitHub build provenance: `gh attestation verify main.js --repo Niche-Knack-Apps/obsidian-notifier`.
+- The README says which servers the plugin works with today, and that other Webmention servers are planned.
+
 ## [0.1.2] - 2026-12-15
 
 - A Support link to [Liberapay](https://liberapay.com/nicheknack) in the plugin list.

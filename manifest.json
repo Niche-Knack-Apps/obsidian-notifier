@@ -1,8 +1,8 @@
 {
 	"id": "notifier",
 	"name": "Notifier",
-	"version": "0.1.2",
-	"minAppVersion": "1.5.7",
+	"version": "0.1.3",
+	"minAppVersion": "1.7.2",
 	"description": "Approve comments on your Markdown site and read the conversation under each post. Works with a notifier.",
 	"author": "Niche-Knack",
 	"authorUrl": "https://nk.tools",

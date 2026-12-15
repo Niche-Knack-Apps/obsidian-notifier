@@ -17,6 +17,11 @@ works with any notifier that follows its [SPEC.md](https://github.com/Niche-Knac
 Everything travels as plain [Webmention](https://www.w3.org/TR/webmention/), so other
 Webmention software can take part.
 
+For now the plugin needs a notifier: the [`notifier`](https://github.com/Niche-Knack-Apps/notifier)
+server, [Markmallow](https://markmallow.app)'s built-in one, or any server that follows SPEC.md.
+Support for other Webmention servers (webmention.io, webmentiond and go-jamming) is planned.
+Showing the comments a note lists in its `comments` already works with no server at all.
+
 ## What it does
 
 - **Notices.** The Notifier panel (bell icon, or the command "Open notices") lists the

@@ -44,6 +44,13 @@ jobs:
     needs: decide
     if: needs.decide.outputs.new == 'true'
     runs-on: ubuntu-latest
+    # Build provenance for the release files, so anyone can check they were built here from this commit:
+    # gh attestation verify main.js --repo Niche-Knack-Apps/obsidian-notifier
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -52,6 +59,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - uses: actions/attest@v4
+        with:
+          subject-path: |
+            main.js
+            styles.css
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
