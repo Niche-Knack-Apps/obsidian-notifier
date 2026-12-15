@@ -121,7 +121,7 @@ export class NotifierSettingTab extends PluginSettingTab {
 					{
 						name: 'Notifier address',
 						desc: 'Where your notifier runs. Use https so the key stays private.',
-						build: (setting) =>
+						build: (setting) => {
 							setting.addText((text) =>
 								text
 									.setPlaceholder('https://ann.example/notifier')
@@ -130,12 +130,13 @@ export class NotifierSettingTab extends PluginSettingTab {
 										settings.notifierAddress = value.trim();
 										await this.plugin.saveSettings(true);
 									}),
-							),
+							);
+						},
 					},
 					{
 						name: 'Key',
 						desc: 'The key shown in the notifier settings.',
-						build: (setting) =>
+						build: (setting) => {
 							setting.addText((text) => {
 								text.inputEl.type = 'password';
 								text.inputEl.autocomplete = 'off';
@@ -143,12 +144,13 @@ export class NotifierSettingTab extends PluginSettingTab {
 									settings.key = value.trim();
 									await this.plugin.saveSettings(true);
 								});
-							}),
+							});
+						},
 					},
 					{
 						name: 'Test connection',
 						desc: this.testResult || 'Check the address and the key.',
-						build: (setting) =>
+						build: (setting) => {
 							setting.addButton((button) =>
 								button.setButtonText('Test connection').onClick(async () => {
 									button.setDisabled(true);
@@ -171,7 +173,8 @@ export class NotifierSettingTab extends PluginSettingTab {
 									button.setDisabled(false);
 									setting.setDesc(this.testResult);
 								}),
-							),
+							);
+						},
 					},
 				],
 			},
@@ -181,18 +184,19 @@ export class NotifierSettingTab extends PluginSettingTab {
 					{
 						name: 'Your name',
 						desc: 'The author of your comments.',
-						build: (setting) =>
+						build: (setting) => {
 							setting.addText((text) =>
 								text.setValue(settings.authorName).onChange(async (value) => {
 									settings.authorName = value;
 									await this.plugin.saveSettings(false);
 								}),
-							),
+							);
+						},
 					},
 					{
 						name: 'Site address',
 						desc: 'The address of your site. Test connection fills it in when it is empty.',
-						build: (setting) =>
+						build: (setting) => {
 							setting.addText((text) => {
 								this.siteText = text;
 								text
@@ -202,12 +206,13 @@ export class NotifierSettingTab extends PluginSettingTab {
 										settings.siteAddress = value.trim();
 										await this.plugin.saveSettings(false);
 									});
-							}),
+							});
+						},
 					},
 					{
 						name: 'Pages folder',
 						desc: "The vault folder that holds your site's pages, for example site.",
-						build: (setting) =>
+						build: (setting) => {
 							setting.addText((text) =>
 								text
 									.setPlaceholder('site')
@@ -216,12 +221,13 @@ export class NotifierSettingTab extends PluginSettingTab {
 										settings.siteFolder = normalizeFolder(value);
 										await this.plugin.saveSettings(false);
 									}),
-							),
+							);
+						},
 					},
 					{
 						name: 'Comments folder',
 						desc: 'Where new comments go, inside the pages folder. Each goes in a YYYY/MM/DD folder.',
-						build: (setting) =>
+						build: (setting) => {
 							setting.addText((text) =>
 								text
 									.setPlaceholder('comments')
@@ -230,7 +236,8 @@ export class NotifierSettingTab extends PluginSettingTab {
 										settings.commentsFolder = normalizeFolder(value);
 										await this.plugin.saveSettings(false);
 									}),
-							),
+							);
+						},
 					},
 				],
 			},
@@ -240,7 +247,7 @@ export class NotifierSettingTab extends PluginSettingTab {
 					{
 						name: 'Check every',
 						desc: 'How often to look for new notices.',
-						build: (setting) =>
+						build: (setting) => {
 							setting.addDropdown((dropdown) => {
 								for (const minutes of INTERVALS) {
 									dropdown.addOption(String(minutes), minutes === 1 ? '1 minute' : `${minutes} minutes`);
@@ -252,7 +259,8 @@ export class NotifierSettingTab extends PluginSettingTab {
 									settings.intervalMinutes = Number(value);
 									await this.plugin.saveSettings(true);
 								});
-							}),
+							});
+						},
 					},
 				],
 			},
