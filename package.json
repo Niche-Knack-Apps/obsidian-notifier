@@ -1,0 +1,36 @@
+{
+	"name": "obsidian-notifier",
+	"version": "0.1.0",
+	"description": "Notifier for Obsidian: approve comments on your Markdown site and read the conversation under each post.",
+	"main": "main.js",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "node esbuild.config.mjs production",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run"
+	},
+	"keywords": [
+		"obsidian",
+		"webmention",
+		"comments"
+	],
+	"author": "Niche-Knack",
+	"license": "Apache-2.0",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Niche-Knack-Apps/obsidian-notifier.git"
+	},
+	"homepage": "https://nk.tools",
+	"devDependencies": {
+		"@codemirror/state": "6.7.6",
+		"@codemirror/view": "6.43.13",
+		"@types/node": "^22.20.8",
+		"esbuild": "^0.28.2",
+		"jsdom": "^31.3.0",
+		"obsidian": "1.16.0",
+		"typescript": "^5.9.3",
+		"vitest": "^5.1.2"
+	}
+}

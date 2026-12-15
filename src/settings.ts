@@ -1,0 +1,202 @@
+/**
+ * Settings: where the notifier is, the key, and where the site's pages live.
+ */
+
+import { App, PluginSettingTab, Setting } from 'obsidian';
+import { normalizeAddress, normalizeFolder } from './addresses';
+import type { NotifierStatus } from './api';
+import type NotifierPlugin from './main';
+
+export interface NotifierSettings {
+	/** For example `https://ann.example/notifier`. */
+	notifierAddress: string;
+	/** Sent as `Authorization: Bearer <key>`. */
+	key: string;
+	/** `author` in new comments. */
+	authorName: string;
+	/** For example `https://ann.example/`. */
+	siteAddress: string;
+	/** The vault folder that holds the site's pages, for example `site`. */
+	siteFolder: string;
+	/** The folder for new comments, inside the site folder. */
+	commentsFolder: string;
+	/** Minutes between checks. */
+	intervalMinutes: number;
+}
+
+export const DEFAULT_SETTINGS: NotifierSettings = {
+	notifierAddress: '',
+	key: '',
+	authorName: '',
+	siteAddress: '',
+	siteFolder: '',
+	commentsFolder: 'comments',
+	intervalMinutes: 1,
+};
+
+export const INTERVALS = [1, 2, 5, 10, 15, 30, 60] as const;
+
+/** Settings from plugin data, with anything missing or of the wrong type set to its default. */
+export function readSettings(value: unknown): NotifierSettings {
+	const data = typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {};
+	const text = (key: keyof NotifierSettings): string => {
+		const v = data[key];
+		return typeof v === 'string' ? v : (DEFAULT_SETTINGS[key] as string);
+	};
+	const interval = data['intervalMinutes'];
+	return {
+		notifierAddress: text('notifierAddress'),
+		key: text('key'),
+		authorName: text('authorName'),
+		siteAddress: text('siteAddress'),
+		siteFolder: text('siteFolder'),
+		commentsFolder: text('commentsFolder'),
+		intervalMinutes:
+			typeof interval === 'number' && Number.isFinite(interval) && interval >= 1
+				? Math.min(Math.round(interval), 24 * 60)
+				: DEFAULT_SETTINGS.intervalMinutes,
+	};
+}
+
+export function describeWrites(writes: NotifierStatus['writes']): string {
+	return writes === 'obsidian' ? 'this plugin, into your notes' : 'the notifier, on the server';
+}
+
+export class NotifierSettingTab extends PluginSettingTab {
+	private testResult = '';
+
+	constructor(
+		app: App,
+		private readonly plugin: NotifierPlugin,
+	) {
+		super(app, plugin);
+	}
+
+	display(): void {
+		const { containerEl } = this;
+		const settings = this.plugin.settings;
+		containerEl.empty();
+
+		new Setting(containerEl).setName('Connection').setHeading();
+
+		new Setting(containerEl)
+			.setName('Notifier address')
+			.setDesc('Where your notifier runs. Use https so the key stays private.')
+			.addText((text) =>
+				text
+					.setPlaceholder('https://ann.example/notifier')
+					.setValue(settings.notifierAddress)
+					.onChange(async (value) => {
+						settings.notifierAddress = value.trim();
+						await this.plugin.saveSettings(true);
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Key')
+			.setDesc('The key shown in the notifier settings.')
+			.addText((text) => {
+				text.inputEl.type = 'password';
+				text.inputEl.autocomplete = 'off';
+				text.setValue(settings.key).onChange(async (value) => {
+					settings.key = value.trim();
+					await this.plugin.saveSettings(true);
+				});
+			});
+
+		const test = new Setting(containerEl)
+			.setName('Test connection')
+			.setDesc(this.testResult || 'Check the address and the key.')
+			.addButton((button) =>
+				button.setButtonText('Test connection').onClick(async () => {
+					button.setDisabled(true);
+					test.setDesc('Connecting…');
+					try {
+						const status = await this.plugin.testConnection();
+						this.testResult = [
+							`Connected. Site: ${status.site || 'not set'}.`,
+							`Approvals are written by ${describeWrites(status.writes)}.`,
+							`Waiting: ${status.pending}.`,
+						].join(' ');
+						if (!settings.siteAddress.trim() && normalizeAddress(status.site)) {
+							settings.siteAddress = status.site;
+							await this.plugin.saveSettings(false);
+						}
+					} catch (error) {
+						this.testResult = error instanceof Error ? error.message : String(error);
+					}
+					button.setDisabled(false);
+					this.display();
+				}),
+			);
+
+		new Setting(containerEl).setName('Your site').setHeading();
+
+		new Setting(containerEl)
+			.setName('Your name')
+			.setDesc('The author of your comments.')
+			.addText((text) =>
+				text.setValue(settings.authorName).onChange(async (value) => {
+					settings.authorName = value;
+					await this.plugin.saveSettings(false);
+				}),
+			);
+
+		new Setting(containerEl)
+			.setName('Site address')
+			.setDesc('The address of your site. Test connection fills it in when it is empty.')
+			.addText((text) =>
+				text
+					.setPlaceholder('https://ann.example/')
+					.setValue(settings.siteAddress)
+					.onChange(async (value) => {
+						settings.siteAddress = value.trim();
+						await this.plugin.saveSettings(false);
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Pages folder')
+			.setDesc("The vault folder that holds your site's pages, for example site.")
+			.addText((text) =>
+				text
+					.setPlaceholder('site')
+					.setValue(settings.siteFolder)
+					.onChange(async (value) => {
+						settings.siteFolder = normalizeFolder(value);
+						await this.plugin.saveSettings(false);
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Comments folder')
+			.setDesc('Where new comments go, inside the pages folder. Each goes in a YYYY/MM/DD folder.')
+			.addText((text) =>
+				text
+					.setPlaceholder('comments')
+					.setValue(settings.commentsFolder)
+					.onChange(async (value) => {
+						settings.commentsFolder = normalizeFolder(value);
+						await this.plugin.saveSettings(false);
+					}),
+			);
+
+		new Setting(containerEl).setName('Checking').setHeading();
+
+		new Setting(containerEl)
+			.setName('Check every')
+			.setDesc('How often to look for new notices.')
+			.addDropdown((dropdown) => {
+				for (const minutes of INTERVALS) {
+					dropdown.addOption(String(minutes), minutes === 1 ? '1 minute' : `${minutes} minutes`);
+				}
+				if (!INTERVALS.some((m) => m === settings.intervalMinutes)) {
+					dropdown.addOption(String(settings.intervalMinutes), `${settings.intervalMinutes} minutes`);
+				}
+				dropdown.setValue(String(settings.intervalMinutes)).onChange(async (value) => {
+					settings.intervalMinutes = Number(value);
+					await this.plugin.saveSettings(true);
+				});
+			});
+	}
+}

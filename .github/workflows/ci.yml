@@ -1,0 +1,50 @@
+name: ci
+
+# Pull requests run this directly; pushes to main run it through release.yml.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: VERSION matches manifest.json, package.json and versions.json
+        run: |
+          v=$(tr -d '[:space:]' < VERSION)
+          m=$(jq -r .version manifest.json)
+          p=$(jq -r .version package.json)
+          [ "$v" = "$m" ] || { echo "VERSION $v != manifest.json $m"; exit 1; }
+          [ "$v" = "$p" ] || { echo "VERSION $v != package.json $p"; exit 1; }
+          min=$(jq -r .minAppVersion manifest.json)
+          listed=$(jq -r --arg v "$v" '.[$v] // empty' versions.json)
+          [ "$listed" = "$min" ] || { echo "versions.json needs \"$v\": \"$min\""; exit 1; }
+      - name: pull request bumps VERSION
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(tr -d '[:space:]' < VERSION)
+          if git rev-parse -q --verify "refs/tags/$v" >/dev/null || gh release view "$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$v is already released; bump VERSION, manifest.json, package.json and versions.json so this merge ships."
+            exit 1
+          fi

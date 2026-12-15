@@ -1,0 +1,198 @@
+/* Notifier */
+
+/* The conversation under a post: its own box, set apart from the writer's words. */
+.notifier-conversation {
+	margin: var(--size-4-6, 24px) 0 var(--size-4-4, 16px);
+	padding: var(--size-4-3, 12px) var(--size-4-4, 16px);
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m, 8px);
+	font-size: var(--font-ui-small, 0.9em);
+	white-space: normal;
+	cursor: default;
+	user-select: text;
+}
+
+.notifier-conversation-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--size-4-2, 8px);
+	margin-bottom: var(--size-4-2, 8px);
+}
+
+.notifier-conversation-label {
+	font-weight: var(--font-semibold, 600);
+	color: var(--text-muted);
+	text-transform: none;
+}
+
+.notifier-comment {
+	margin-top: var(--size-4-3, 12px);
+}
+
+.notifier-comment-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--size-4-2, 8px);
+	color: var(--text-muted);
+}
+
+.notifier-author {
+	font-weight: var(--font-semibold, 600);
+	color: var(--text-normal);
+}
+
+.notifier-kind,
+.notifier-date {
+	color: var(--text-faint);
+}
+
+.notifier-words p {
+	margin: var(--size-4-1, 4px) 0;
+}
+
+.notifier-words blockquote {
+	margin: var(--size-4-1, 4px) 0;
+	padding-left: var(--size-4-3, 12px);
+	border-left: 2px solid var(--background-modifier-border);
+	color: var(--text-muted);
+}
+
+.notifier-words pre {
+	padding: var(--size-4-2, 8px);
+	background: var(--background-primary);
+	border-radius: var(--radius-s, 4px);
+	overflow-x: auto;
+}
+
+.notifier-replies {
+	margin-left: var(--size-4-3, 12px);
+	padding-left: var(--size-4-3, 12px);
+	border-left: 2px solid var(--background-modifier-border);
+}
+
+.notifier-replies-flat {
+	margin-left: 0;
+	padding-left: 0;
+	border-left: none;
+}
+
+.notifier-reactions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-1, 4px);
+	margin-top: var(--size-4-1, 4px);
+}
+
+.notifier-reaction {
+	padding: 0 var(--size-4-2, 8px);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-l, 12px);
+	background: var(--background-primary);
+}
+
+.notifier-muted {
+	color: var(--text-muted);
+	margin-top: var(--size-4-2, 8px);
+}
+
+.notifier-error {
+	color: var(--text-error);
+}
+
+/* The side panel */
+
+.notifier-panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.notifier-panel-title,
+.notifier-section-title {
+	font-weight: var(--font-semibold, 600);
+}
+
+.notifier-panel-status {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small, 0.9em);
+	margin: var(--size-4-1, 4px) 0 var(--size-4-3, 12px);
+}
+
+.notifier-notice,
+.notifier-not-written-item {
+	padding: var(--size-4-2, 8px) 0;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.notifier-notice-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2, 8px);
+}
+
+.notifier-notice-post,
+.notifier-notice-title {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small, 0.9em);
+	overflow-wrap: anywhere;
+}
+
+.notifier-notice-words {
+	margin: var(--size-4-1, 4px) 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.notifier-notice-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2, 8px);
+}
+
+.notifier-notice-actions .external-link {
+	margin-right: auto;
+}
+
+.notifier-not-written {
+	margin-top: var(--size-4-4, 16px);
+}
+
+/* Modals and status bar */
+
+.notifier-address-input {
+	width: 100%;
+}
+
+.notifier-emoji-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-2, 8px);
+	margin: var(--size-4-2, 8px) 0;
+}
+
+.notifier-emoji {
+	font-size: 1.3em;
+}
+
+.notifier-emoji.is-active {
+	outline: 2px solid var(--interactive-accent);
+}
+
+.notifier-status-bar {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--size-2-1, 2px);
+}
+
+.notifier-status-icon {
+	display: inline-flex;
+}
+
+.notifier-status-icon svg {
+	width: var(--icon-xs, 14px);
+	height: var(--icon-xs, 14px);
+}
