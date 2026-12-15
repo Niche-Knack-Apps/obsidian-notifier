@@ -2,6 +2,11 @@
 
 All notable changes to Notifier. Format: [Keep a Changelog](https://keepachangelog.com/), versions per SemVer.
 
+## [0.1.4] - 2026-12-15
+
+- On Obsidian 1.13 and later, the plugin's settings show in settings search, in Obsidian's grouped style. Earlier versions show the same settings as before.
+- Test connection no longer redraws the settings tab: it updates its own line, and fills in Site address when that is empty.
+
 ## [0.1.3] - 2026-12-15
 
 - Needs Obsidian 1.7.2 or later, the first version with everything the plugin uses.
