@@ -9,7 +9,7 @@ import type { ConversationStore } from './gather';
 import { externalLink, renderPlainText, renderSafeMarkdown } from './safe-markdown';
 import type { ReactionCount, Thread, ThreadComment } from './thread';
 
-export const CONVERSATION_LABEL = 'Comments from others: not part of your post';
+export const CONVERSATION_LABEL = 'Comments: not part of your post';
 /** Replies deeper than this are not indented further. */
 const MAX_INDENT = 5;
 

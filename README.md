@@ -37,8 +37,7 @@ Webmention software can take part.
   asks the notifier to send its notices now.
 - **The conversation in line.** Under any note with a `comments` list, the plugin shows
   the conversation, in editing and reading view: nested answers, oldest first, with
-  reactions counted. It sits in its own box headed "Comments from others: not part of
-  your post". It is read-only and never written into your file.
+  reactions counted. It sits in its own box headed "Comments: not part of your post". It is read-only and never written into your file.
 
 ## Install
 

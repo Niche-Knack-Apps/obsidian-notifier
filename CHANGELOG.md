@@ -2,6 +2,10 @@
 
 All notable changes to Notifier. Format: [Keep a Changelog](https://keepachangelog.com/), versions per SemVer.
 
+## [0.1.1] - 2026-12-15
+
+- The conversation box under a note is headed "Comments: not part of your post", since it also shows your own answers.
+
 ## [0.1.0] - 2026-12-15
 
 First release, for notifiers that follow SPEC.md 0.1.
